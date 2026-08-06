@@ -21,7 +21,7 @@ class _InitialLoadingScreenState extends AUIManagement<InitialLoadingBloc,
       case InitialHasToken():
         pushNamedAndRemoveUntil(Routing.APP, (route) => false);
       case InitialLogin():
-        pushReplacementNamed(Routing.INITIAL_PAGE);
+        pushNamedAndRemoveUntil(Routing.INITIAL_PAGE, (route) => false);
         break;
       default:
     }
