@@ -33,8 +33,7 @@ class _ProfileScreenState
       case ProfileInitialError():
         showToastError(context, message: state.error);
       case ProfileLogoutSuccess():
-        pushReplacementNamed(Routing.INITIAL_PAGE);
-        Navigator.of(context, rootNavigator: true).pop();
+        pushNamedAndRemoveUntil(Routing.INITIAL_PAGE, (route) => false);
         break;
       default:
     }
