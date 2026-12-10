@@ -6,3 +6,4 @@ final class HomeInitialExecute extends HomeEvent{
   final String? platform;
   HomeInitialExecute({this.deviceToken,this.platform});
 }
+final class HomeSilentRefreshExecute extends HomeEvent{}
