@@ -1,3 +1,4 @@
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter/foundation.dart';
 import 'package:srigunting_app/src/domain/balance.dart';
 import 'package:srigunting_app/src/domain/guide.dart';
@@ -27,6 +28,7 @@ class HomeBloc extends ABlocManagement<HomeEvent,HomeState>{
   final LocalStorageRepository _localStorageRepository;
   final NotificationRepository _notificationRepository;
   final AuthRepository _authRepository;
+  HomeInitialLoaded? _lastLoadedState;
   HomeBloc(this._guideRepository,this._balanceRepopsitory,this._rewardRepository,this._informationRepository,this._localStorageRepository,this._notificationRepository,this._authRepository):super(HomeInitial()){
     on<HomeInitialExecute>((event,emit) async{
       try{
@@ -48,8 +50,41 @@ class HomeBloc extends ABlocManagement<HomeEvent,HomeState>{
         },onError:(dioError,code,errorMessage){dataState=dataState.copyWith(hasUnreadNotification:false);});
         await responseHandler<List<PricelistProgram>>(res[5],onSuccess:(response){dataState=dataState.copyWith(pricelistPrograms:response??[]);},onError:(dioError,code,errorMessage){dataState=dataState.copyWith(pricelistPrograms:[]);});
         if(event.deviceToken!=null && event.platform!=null){await responseHandler(res[6],onSuccess:(response){if(kDebugMode){print('Device token updated successfully');}},onError:(dioError,code,errorMessage){if(kDebugMode){print('Device token update failed: $errorMessage');}});}
+        _lastLoadedState=dataState;
         emit(dataState);
       }catch(e){emit(HomeInitialError(error:e.toString()));}
     });
+    on<HomeSilentRefreshExecute>((event,emit) async{
+      final previousLoaded=_lastLoadedState;
+      if(previousLoaded==null){return;}
+      try{
+        var res=await Future.wait([
+          _balanceRepopsitory.showBalance(),
+          _rewardRepository.showPointReward(),
+          _notificationRepository.fetchNotification(PaginationRequest(page:1,perPage:10)),
+        ]);
+        var updatedState=previousLoaded;
+        await responseHandler<Balance>(res[0],onSuccess:(response){
+          if(response!=null){updatedState=updatedState.copyWith(databalance:response);}
+        },onError:(dioError,code,errorMessage){
+          if(kDebugMode){print('Silent refresh balance failed: $errorMessage');}
+        });
+        await responseHandler<Balance>(res[1],onSuccess:(response){
+          if(response!=null){updatedState=updatedState.copyWith(dataPointReward:response);}
+        },onError:(dioError,code,errorMessage){
+          if(kDebugMode){print('Silent refresh point failed: $errorMessage');}
+        });
+        await responseHandler<Pagination<NotificationApp>>(res[2],onSuccess:(response){
+          final hasUnread=(response?.data??[]).any((notif)=>notif.isRead==false);
+          updatedState=updatedState.copyWith(hasUnreadNotification:hasUnread);
+        },onError:(dioError,code,errorMessage){
+          if(kDebugMode){print('Silent refresh notification failed: $errorMessage');}
+        });
+        _lastLoadedState=updatedState;
+        emit(updatedState);
+      }catch(e){
+        if(kDebugMode){print('Silent refresh error: $e');}
+      }
+    },transformer:droppable());
   }
 }
