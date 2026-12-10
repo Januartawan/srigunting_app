@@ -101,7 +101,9 @@ class _$Ios extends Ios {
       ..registerFactory(
           (c) => RegisterBloc(c.resolve<AuthRepository>('auth_repository')))
       ..registerFactory((c) => FreeVisitDetailBloc(
-          c.resolve<FreeVisitDetailRepository>('free_visit_detail_repository')))
+          c.resolve<FreeVisitDetailRepository>('free_visit_detail_repository'),
+          c.resolve<LocalStorageRepository>('secure_storage'),
+          c.resolve<GuideRepository>('guide_repository')))
       ..registerFactory((c) =>
           ProfileUpdateEmailBloc(c.resolve<AuthRepository>('auth_repository')))
       ..registerFactory((c) => ProfileUpdateUsernameBloc(
