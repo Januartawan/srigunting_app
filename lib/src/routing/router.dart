@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:srigunting_app/src/domain/free_visit.dart';
 import 'package:srigunting_app/src/infrastructure/components/atoms/frame/frame.dart';
 import 'package:srigunting_app/src/routing/routing_constant.dart';
 import 'package:srigunting_app/src/routing/undefined_view.dart';
@@ -33,345 +34,59 @@ import 'package:srigunting_app/src/ui/initial_loading/initial_loading_screen.dar
 import 'package:srigunting_app/src/ui/initial_page/initial_page_screen.dart';
 import 'package:srigunting_app/src/ui/login/login_screen.dart';
 import 'package:srigunting_app/src/ui/register/register_screen.dart';
-
-class RoutingApp {
-  static Route<dynamic> generateRoute(RouteSettings settings) {
-    if (settings.name!.startsWith(Routing.APP)) {}
-
-    if (settings.name == Routing.INITIAL_ROUTE) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) => const Frame(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
+class RoutingApp{
+  static Route<dynamic> generateRoute(RouteSettings settings){
+    if(settings.name!.startsWith(Routing.APP)){}
+    if(settings.name==Routing.INITIAL_ROUTE){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const Frame(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.INITIAL_PAGE){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const InitialPageScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.INITIAL_LOADING){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const InitialLoadingScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.LOGIN){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const LoginScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.REGISTER){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const RegisterScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.FORGOT_PASSWORD){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const ForgotPasswordScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.APP){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const HomeScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.COMMISION_HISTORY){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const CommisionHistoryScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.CLAIMED_DETAIL){
+      var args=settings.arguments as Map;
+      return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>CommisionHistoryDetailScreen(transaction:args['transaction']),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);
     }
-
-    if (settings.name == Routing.INITIAL_PAGE) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            const InitialPageScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
+    if(settings.name==Routing.FREE_VISIT_DETAIL){
+      final args=settings.arguments as Map?;
+      return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>FreeVisitDetailScreen(dataFreevisit:(args?['free_visit'] as FreeVisit?)??FreeVisit()),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);
     }
-
-    if (settings.name == Routing.INITIAL_LOADING) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            const InitialLoadingScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
+    if(settings.name==Routing.PROFILE){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const ProfileScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.PROFILE_SHOW){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const ProfileShowScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.PROFILE_UPDATE){
+      var args=settings.arguments as Map;
+      return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>ProfileUpdateScreen(guide:args['guide']),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);
     }
-
-    if (settings.name == Routing.LOGIN) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) => const LoginScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
+    if(settings.name==Routing.PROFILE_UPDATE_EMAIL){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const ProfileUpdateEmailScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.PROFILE_UPDATE_USERNAME){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const ProfileUpdateUsernameScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.RESET_PASSWORD){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const ProfileUpdatePasswordScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.NOTIFICATION){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const NotificationScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.REWARD_AND_POINT){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const RewardAndPointScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.REWARD_AND_POINT_DETAIL){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const RewardAndPointDetailScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.INFORMATIONS){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const InformationScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.INFORMATION){
+      var args=settings.arguments as Map;
+      return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>InformationDetailScreen(slug:args['slug']),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);
     }
-    if (settings.name == Routing.REGISTER) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            const RegisterScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
+    if(settings.name==Routing.CONTACT_US){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const ContactUsScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.FEEDBACK){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const FeedbackScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.SKEMA_SUSUK){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const SkemaSusukScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.FLOW_KLAIM){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const FlowClaimSusukScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.PRICELIST_PROGRAM){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const PricelistProgramScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.PRICELIST_PROGRAM_DETAIL){
+      var args=settings.arguments as Map;
+      return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>PricelistProgramDetailScreen(media:args['media'],title:args['title']),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);
     }
-
-    if (settings.name == Routing.FORGOT_PASSWORD) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            const ForgotPasswordScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
+    if(settings.name==Routing.FREE_TICKET){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const FreeTicketScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.FREE_TICKET_USE){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const FreeTicketUseScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.FREE_TICKET_DETAIL){
+      var args=settings.arguments as Map;
+      return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>FreeTicketDetailScreen(freeVisit:args['free_visit']),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);
     }
-
-    if (settings.name == Routing.APP) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) => const HomeScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.COMMISION_HISTORY) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            const CommisionHistoryScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.CLAIMED_DETAIL) {
-      var args = settings.arguments as Map;
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            CommisionHistoryDetailScreen(
-          transaction: args['transaction'],
-        ),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.FREE_VISIT_DETAIL) {
-      var args = settings.arguments as Map;
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) => FreeVisitDetailScreen(
-          dataFreevisit: args['free_visit'],
-        ),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.PROFILE) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) => const ProfileScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.PROFILE_SHOW) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            const ProfileShowScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.PROFILE_UPDATE) {
-      var args = settings.arguments as Map;
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) => ProfileUpdateScreen(
-          guide: args['guide'],
-        ),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.PROFILE_UPDATE_EMAIL) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            const ProfileUpdateEmailScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.PROFILE_UPDATE_USERNAME) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            const ProfileUpdateUsernameScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.RESET_PASSWORD) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            const ProfileUpdatePasswordScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.NOTIFICATION) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            const NotificationScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.REWARD_AND_POINT) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            const RewardAndPointScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.REWARD_AND_POINT_DETAIL) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            const RewardAndPointDetailScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.INFORMATIONS) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            const InformationScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.INFORMATION) {
-      var args = settings.arguments as Map;
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            InformationDetailScreen(slug: args['slug']),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.CONTACT_US) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            const ContactUsScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.FEEDBACK) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            const FeedbackScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.SKEMA_SUSUK) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            const SkemaSusukScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.FLOW_KLAIM) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            const FlowClaimSusukScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.PRICELIST_PROGRAM) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            const PricelistProgramScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.PRICELIST_PROGRAM_DETAIL) {
-      var args = settings.arguments as Map;
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            PricelistProgramDetailScreen(
-          media: args['media'],
-          title: args['title'],
-        ),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.FREE_TICKET) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            const FreeTicketScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.FREE_TICKET_USE) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            const FreeTicketUseScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.FREE_TICKET_DETAIL) {
-      var args = settings.arguments as Map;
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            FreeTicketDetailScreen(
-          freeVisit: args['free_visit'],
-        ),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.REDEEM_POINT) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            const RedeemPointScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    if (settings.name == Routing.REDEEM_POINT_DETAIL) {
-      return PageRouteBuilder(
-        settings: settings,
-        pageBuilder: (context, animation1, animation2) =>
-            const RedeemPointDetailSecondScreen(),
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-      );
-    }
-
-    return MaterialPageRoute(
-      builder: (_) => UndefinedView(
-        routeName: settings.name ?? "-",
-      ),
-    );
+    if(settings.name==Routing.REDEEM_POINT){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const RedeemPointScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    if(settings.name==Routing.REDEEM_POINT_DETAIL){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const RedeemPointDetailSecondScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
+    return MaterialPageRoute(builder:(_)=>UndefinedView(routeName:settings.name??"-"));
   }
 }
