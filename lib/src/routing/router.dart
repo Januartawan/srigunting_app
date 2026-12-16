@@ -25,7 +25,6 @@ import 'package:srigunting_app/src/ui/app/profile_update_username/profile_update
 import 'package:srigunting_app/src/ui/app/profile_update_password/profile_update_password_screen.dart';
 import 'package:srigunting_app/src/ui/app/redeem_point/redeem_point_screen.dart';
 import 'package:srigunting_app/src/ui/app/redeem_point_detail/redeem_point_detail_second_screen.dart';
-import 'package:srigunting_app/src/ui/app/reward_and_point/reward_and_point_screen.dart';
 import 'package:srigunting_app/src/ui/app/reward_and_point_detail/reward_and_point_detail_screen.dart';
 import 'package:srigunting_app/src/ui/app/skema_susuk/skema_susuk_screen.dart';
 import 'package:srigunting_app/src/ui/app/flow_claim_susuk/flow_claim_susuk_screen.dart';
@@ -63,7 +62,6 @@ class RoutingApp{
     if(settings.name==Routing.PROFILE_UPDATE_USERNAME){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const ProfileUpdateUsernameScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
     if(settings.name==Routing.RESET_PASSWORD){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const ProfileUpdatePasswordScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
     if(settings.name==Routing.NOTIFICATION){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const NotificationScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
-    if(settings.name==Routing.REWARD_AND_POINT){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const RewardAndPointScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
     if(settings.name==Routing.REWARD_AND_POINT_DETAIL){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const RewardAndPointDetailScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
     if(settings.name==Routing.INFORMATIONS){return PageRouteBuilder(settings:settings,pageBuilder:(context,animation1,animation2)=>const InformationScreen(),transitionDuration:Duration.zero,reverseTransitionDuration:Duration.zero);}
     if(settings.name==Routing.INFORMATION){
