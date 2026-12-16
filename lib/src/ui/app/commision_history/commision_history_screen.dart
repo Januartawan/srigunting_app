@@ -112,9 +112,17 @@ class _CommisionHistoryScreenState extends AUIManagement<CommisionHistoryBloc,Co
             padding:const EdgeInsets.all(24.0),
             child:Column(children:[
               Row(children:[
-                GestureDetector(onTap:(){Navigator.pop(context);},child:const Icon(Icons.arrow_back,size:20,color:AppColors.textBrandOn)),
-                const SizedBox(width:6),
-                Text('Riwayat Susuk',style:lightText.copyWith(fontWeight:FontWeight.w400,fontSize:20))
+                GestureDetector(
+                  onTap:(){Navigator.pop(context);},
+                  child:Row(
+                    mainAxisSize:MainAxisSize.min,
+                    children:[
+                      const Icon(Icons.arrow_back,size:20,color:AppColors.textBrandOn),
+                      const SizedBox(width:6),
+                      Text('Riwayat Susuk',style:lightText.copyWith(fontWeight:FontWeight.w400,fontSize:20))
+                    ]
+                  )
+                )
               ]),
               const SizedBox(height:24)
             ])
