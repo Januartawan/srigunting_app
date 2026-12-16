@@ -10,63 +10,48 @@ import 'package:srigunting_app/src/infrastructure/services/firebase_messaging_se
 import 'package:srigunting_app/src/infrastructure/theme/srigunting_theme.dart';
 import 'package:srigunting_app/src/routing/router.dart';
 import 'package:srigunting_app/src/routing/routing_constant.dart';
-
-void main() async {
-  if (kDebugMode) {
-    print('Starting app initialization...');
-  }
+import 'package:srigunting_app/src/infrastructure/services/local_storage/storage_migration.dart';
+void main() async{
+  if(kDebugMode){print('Starting app initialization...');}
   WidgetsFlutterBinding.ensureInitialized();
-  if (kDebugMode) {
-    print('WidgetsFlutterBinding initialized');
-    // Initialize Firebase
+  await migrateLocalStorageIfNeeded();
+  if(kDebugMode){
+    print('WidgetsFlutterBinding initialized & local storage migrated');
     print('Initializing Firebase...');
   }
-
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-  if (kDebugMode) {
+  await Firebase.initializeApp(options:DefaultFirebaseOptions.currentPlatform);
+  if(kDebugMode){
     print('Firebase initialized successfully');
-    // Set background message handler
     print('Setting background message handler...');
   }
-
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
-  if (kDebugMode) {
+  if(kDebugMode){
     print('Background message handler set');
-    // Initialize Firebase Messaging Service
     print('Initializing Firebase Messaging Service...');
   }
-
   await FirebaseMessagingService().initialize();
-  if (kDebugMode) {
+  if(kDebugMode){
     print('Firebase Messaging Service initialized');
     print('Setting up Android module...');
   }
-
   AndroidModule.setup();
-  if (kDebugMode) {
+  if(kDebugMode){
     print('Android module setup complete');
     print('Starting app...');
   }
-
   runApp(ANDROID());
 }
-
-class ANDROID extends App {
-  ANDROID({
-    super.key,
-  });
-
+class ANDROID extends App{
+  ANDROID({super.key});
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context){
     return MaterialApp(
-      onGenerateRoute: RoutingApp.generateRoute,
-      navigatorKey: NavigationService.instance.navigatorKey,
-      debugShowCheckedModeBanner: false,
-      title: 'Srigunting',
-      theme: SriguntingTheme(context).sriguntingThemeDefault,
-      initialRoute: Routing.INITIAL_LOADING,
+      onGenerateRoute:RoutingApp.generateRoute,
+      navigatorKey:NavigationService.instance.navigatorKey,
+      debugShowCheckedModeBanner:false,
+      title:'Srigunting',
+      theme:SriguntingTheme(context).sriguntingThemeDefault,
+      initialRoute:Routing.INITIAL_LOADING
     );
   }
 }
