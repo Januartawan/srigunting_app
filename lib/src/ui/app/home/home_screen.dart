@@ -45,18 +45,12 @@ class _HomeScreenState extends AUIManagement<HomeBloc,HomeState,HomeScreen> with
 	void onStart(){
 		if(kDebugMode){print('HomeScreen onStart called');}
 		WidgetsBinding.instance.addObserver(this);
-		_fcmSubscription=FirebaseMessagingService().onForegroundMessage.listen((_){
-			_triggerSilentRefresh();
-		});
+		_fcmSubscription=FirebaseMessagingService().onForegroundMessage.listen((_){_triggerSilentRefresh();});
 		_initializeAndSendDeviceToken();
 		super.onStart();
 	}
 	@override
-	void didChangeAppLifecycleState(AppLifecycleState state){
-		if(state==AppLifecycleState.resumed){
-			_triggerSilentRefresh();
-		}
-	}
+	void didChangeAppLifecycleState(AppLifecycleState state){if(state==AppLifecycleState.resumed){_triggerSilentRefresh();}}
 	@override
 	void dispose(){
 		_qrPollingTimer?.cancel();
@@ -72,12 +66,9 @@ class _HomeScreenState extends AUIManagement<HomeBloc,HomeState,HomeScreen> with
 	Future<void> _openQrFullScreen() async{
 		final qrCode=guide?.guideCode??'';
 		_qrPollingTimer?.cancel();
-		_qrPollingTimer=Timer.periodic(const Duration(seconds:4),(_){
-			_triggerSilentRefresh();
-		});
-		try{
-			await showFullScreenQrDialog(context,qrCode:qrCode);
-		}finally{
+		_qrPollingTimer=Timer.periodic(const Duration(seconds:4),(_){_triggerSilentRefresh();});
+		try{await showFullScreenQrDialog(context,qrCode:qrCode);}
+    finally{
 			_qrPollingTimer?.cancel();
 			_qrPollingTimer=null;
 		}
@@ -86,32 +77,15 @@ class _HomeScreenState extends AUIManagement<HomeBloc,HomeState,HomeScreen> with
 	Future<void> _initializeAndSendDeviceToken() async{
 		if(kDebugMode){print('_initializeAndSendDeviceToken started');}
 		String? deviceToken;
-		String? platform;
+		String? platform=FirebaseMessagingService().getPlatform();
 		try{
-			if(kDebugMode){
-				print('Entering try block');
-				print('Checking Firebase Messaging initialization...');
+			int retries=0;
+			while(retries<5 && (deviceToken==null || deviceToken.isEmpty)){
+				deviceToken=await FirebaseMessagingService().getToken();
+				if(deviceToken!=null && deviceToken.isNotEmpty){break;}
+				await Future.delayed(const Duration(seconds:1));
+				retries++;
 			}
-			bool isInitialized=await FirebaseMessagingService().isInitialized();
-			if(kDebugMode){print('Firebase Messaging initialized: $isInitialized');}
-			if(!isInitialized){
-				if(kDebugMode){print('Firebase Messaging is not initialized or not supported');}
-				stateManagement.pushEvent(HomeInitialExecute(deviceToken:null,platform:null));
-				return;
-			}
-			if(kDebugMode){print('Firebase Messaging is initialized, getting token...');}
-			deviceToken=await FirebaseMessagingService().getToken();
-			platform=FirebaseMessagingService().getPlatform();
-			if(kDebugMode){
-				print('Device token: $deviceToken');
-				print('Platform: $platform');
-			}
-			if(deviceToken!=null){
-				if(kDebugMode){
-					print('Device token obtained successfully: $deviceToken');
-					print('Platform: $platform');
-				}
-			}else{if(kDebugMode){print('Failed to get device token - token is null');}}
 		}catch(e){
 			if(kDebugMode){
 				print('Error getting device token: $e');
