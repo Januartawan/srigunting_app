@@ -10,63 +10,46 @@ import 'package:srigunting_app/src/infrastructure/services/firebase_messaging_se
 import 'package:srigunting_app/src/infrastructure/theme/srigunting_theme.dart';
 import 'package:srigunting_app/env.dart' as env;
 import 'package:srigunting_app/src/ios.dart';
-
-void main() async {
-  if (env.appFlavor == "dev") {
-    if (kDebugMode) {
-      print('Starting iOS app initialization...');
-    }
+import 'package:srigunting_app/src/infrastructure/services/local_storage/storage_migration.dart';
+void main() async{
+  if(env.appFlavor=="dev"){
+    if(kDebugMode){print('Starting iOS app initialization...');}
     IosModule.setup();
     WidgetsFlutterBinding.ensureInitialized();
-    if (kDebugMode) {
-      print('WidgetsFlutterBinding initialized');
-      // Initialize Firebase
+    await migrateLocalStorageIfNeeded();
+    if(kDebugMode){
+      print('WidgetsFlutterBinding initialized & local storage migrated');
       print('Initializing Firebase...');
     }
-
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
-    if (kDebugMode) {
+    await Firebase.initializeApp(options:DefaultFirebaseOptions.currentPlatform);
+    if(kDebugMode){
       print('Firebase initialized successfully');
-      // Set background message handler
       print('Setting background message handler...');
     }
-
     FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
-    if (kDebugMode) {
+    if(kDebugMode){
       print('Background message handler set');
-      // Initialize Firebase Messaging Service
       print('Initializing Firebase Messaging Service...');
     }
-
     await FirebaseMessagingService().initialize();
-    if (kDebugMode) {
+    if(kDebugMode) {
       print('Firebase Messaging Service initialized');
       print('iOS app initialization complete');
     }
-
-    // SharedPreferences prefs = await SharedPreferences.getInstance();
-    // bool isLoggedIn = prefs.getBool('isLoggedIn') ?? false;
-    runApp(IOS(
-      isLoggedIn: false,
-    ));
+    runApp(IOS(isLoggedIn:false));
   }
 }
-
-class IOS extends App {
+class IOS extends App{
   final bool isLoggedIn;
-
-  IOS({super.key, required this.isLoggedIn});
-
+  IOS({super.key,required this.isLoggedIn});
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context){
     return MaterialApp(
-      navigatorKey: NavigationService.instance.navigatorKey,
-      debugShowCheckedModeBanner: false,
-      title: 'Srigunting',
-      theme: SriguntingTheme(context).sriguntingThemeDefault,
-      home: const Frame(),
+      navigatorKey:NavigationService.instance.navigatorKey,
+      debugShowCheckedModeBanner:false,
+      title:'Srigunting',
+      theme:SriguntingTheme(context).sriguntingThemeDefault,
+      home:const Frame()
     );
   }
 }
