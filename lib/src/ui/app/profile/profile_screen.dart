@@ -42,20 +42,24 @@ class _ProfileScreenState extends AUIManagement<ProfileBloc,ProfileState,Profile
         padding:const EdgeInsets.all(24),
         child:Column(children:[
           Row(children:[
-            GestureDetector(onTap:(){Navigator.pop(context);},child:const Icon(Icons.arrow_back,size:20,color:AppColors.textBrandOn)),
-            const SizedBox(width:6),
-            Text('Data Diri',style:lightText.copyWith(fontWeight:FontWeight.w400,fontSize:20))
+            GestureDetector(
+              onTap:(){Navigator.pop(context);},
+              child:Row(
+                mainAxisSize:MainAxisSize.min,
+                children:[
+                  const Icon(Icons.arrow_back,size:20,color:AppColors.textBrandOn),
+                  const SizedBox(width:6),
+                  Text('Data Diri',style:lightText.copyWith(fontWeight:FontWeight.w400,fontSize:20))
+                ]
+              )
+            )
           ]),
           const SizedBox(height:24),
           Container(
             height:80,
             width:80,
             decoration:BoxDecoration(
-              gradient:LinearGradient(
-                begin:Alignment.topLeft,
-                end:Alignment.bottomRight,
-                colors:[AppColors.bgBrandPrimary,AppColors.bgBrandPrimary.withAlpha(204)]
-              ),
+              gradient:LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,colors:[AppColors.bgBrandPrimary,AppColors.bgBrandPrimary.withAlpha(204)]),
               borderRadius:BorderRadius.circular(50),
               border:Border.all(color:AppColors.bgBasePrimary.withAlpha(51),width:2),
               boxShadow:[BoxShadow(color:AppColors.bgBrandPrimary.withAlpha(76),spreadRadius:2,blurRadius:8,offset:const Offset(0,4))]
@@ -63,12 +67,7 @@ class _ProfileScreenState extends AUIManagement<ProfileBloc,ProfileState,Profile
             child:Center(
               child:state is ProfileInitialLoading?const SShimmerList(width:35,height:35):Container(
                 decoration:BoxDecoration(shape:BoxShape.circle,color:AppColors.bgBasePrimary.withAlpha(25)),
-                child:Center(
-                  child:Text(
-                    _getInitial(guide?.name??''),
-                    style:lightText.copyWith(fontSize:28,fontWeight:FontWeight.w700,color:AppColors.bgBasePrimary,letterSpacing:1.2)
-                  )
-                )
+                child:Center(child:Text(_getInitial(guide?.name??''),style:lightText.copyWith(fontSize:28,fontWeight:FontWeight.w700,color:AppColors.bgBasePrimary,letterSpacing:1.2)))
               )
             )
           ),
@@ -81,10 +80,7 @@ class _ProfileScreenState extends AUIManagement<ProfileBloc,ProfileState,Profile
       body:ListView(
         padding:EdgeInsets.zero,
         children:[
-          Row(
-            mainAxisAlignment:MainAxisAlignment.start,
-            children:[Text('Pengaturan',style:darkText.copyWith(fontSize:14,fontWeight:FontWeight.w500,color:AppColors.textBaseSecondary))]
-          ),
+          Row(mainAxisAlignment:MainAxisAlignment.start,children:[Text('Pengaturan',style:darkText.copyWith(fontSize:14,fontWeight:FontWeight.w500,color:AppColors.textBaseSecondary))]),
           const SizedBox(height:6),
           ProfileMenu(icon:const Icon(Icons.person_outline_outlined),title:'Data Diri',onTap:(){pushNamed(Routing.PROFILE_SHOW);}),
           const Divider(height:1,color:AppColors.borderBasePrimary),
@@ -111,17 +107,9 @@ class _ProfileScreenState extends AUIManagement<ProfileBloc,ProfileState,Profile
                           child:const Icon(Icons.logout_rounded,color:AppColors.bgDangerPrimary,size:30)
                         ),
                         const SizedBox(height:20),
-                        Text(
-                          'Keluar Akun',
-                          textAlign:TextAlign.center,
-                          style:darkText.copyWith(color:AppColors.textBasePrimary,fontSize:18,fontWeight:FontWeight.w700)
-                        ),
+                        Text('Keluar Akun',textAlign:TextAlign.center,style:darkText.copyWith(color:AppColors.textBasePrimary,fontSize:18,fontWeight:FontWeight.w700)),
                         const SizedBox(height:8),
-                        Text(
-                          'Apakah Anda yakin ingin keluar dari akun ini?',
-                          textAlign:TextAlign.center,
-                          style:darkText.copyWith(color:AppColors.textBaseSecondary,fontSize:13,fontWeight:FontWeight.w400,height:1.4)
-                        ),
+                        Text('Apakah Anda yakin ingin keluar dari akun ini?',textAlign:TextAlign.center,style:darkText.copyWith(color:AppColors.textBaseSecondary,fontSize:13,fontWeight:FontWeight.w400,height:1.4)),
                         const SizedBox(height:24),
                         SizedBox(
                           width:double.infinity,
