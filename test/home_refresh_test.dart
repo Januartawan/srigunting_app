@@ -117,6 +117,8 @@ class _FakeAuthRepository implements AuthRepository{
   @override
   Future<Result> updateDeviceToken({required String deviceToken,required String platform})async=>Result.success(null);
   @override
+  Future<Result<Map<String,dynamic>>> checkUpdate({required String platform}) async=>Result.success({'min_build_number':1,'store_url':''});
+  @override
   Future<Result> updateEmail({required String email,required String password})async=>Result.success(null);
   @override
   Future<Result> updatePassword({required String newPassword,required String oldPassword})async=>Result.success(null);
