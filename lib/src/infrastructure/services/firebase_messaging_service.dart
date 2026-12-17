@@ -164,6 +164,17 @@ class FirebaseMessagingService{
   Future<String?> getToken() async{
     try{
       if(kDebugMode){print('FirebaseMessagingService: Getting token...');}
+      if(Platform.isIOS){
+        String? apnsToken;
+        int apnsRetries=0;
+        while(apnsRetries<5 && (apnsToken==null || apnsToken.isEmpty)){
+          apnsToken=await _messaging.getAPNSToken();
+          if(apnsToken!=null && apnsToken.isNotEmpty){break;}
+          await Future.delayed(const Duration(seconds:1));
+          apnsRetries++;
+        }
+        if(kDebugMode){print('FirebaseMessagingService: APNs Token retrieved: ${apnsToken!=null?'Success':'Null'}');}
+      }
       String?token=await _messaging.getToken();
       if(kDebugMode){print('FirebaseMessagingService: Token retrieved: ${token!=null?'Success':'Null'}');}
       if(token!=null){if(kDebugMode){print('FirebaseMessagingService: Token value: $token');}}
