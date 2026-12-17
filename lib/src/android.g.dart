@@ -48,7 +48,8 @@ class _$Android extends Android {
       ..registerFactory((c) =>
           FreeTicketUseBloc(c.resolve<RewardRepository>('reward_repository')))
       ..registerFactory((c) => InitialLoadingBloc(
-          c.resolve<LocalStorageRepository>('secure_storage')))
+          c.resolve<LocalStorageRepository>('secure_storage'),
+          c.resolve<AuthRepository>('auth_repository')))
       ..registerFactory((c) => NotificationBloc(
           c.resolve<NotificationRepository>('notification_repository')))
       ..registerFactory((c) => InformationDetailBloc(
