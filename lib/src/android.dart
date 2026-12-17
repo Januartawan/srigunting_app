@@ -65,7 +65,7 @@ abstract class Android{
   //PRESENTATION LAYER
   @Register.factory(FreeTicketDetailBloc,resolvers:{LocalStorageRepository:"secure_storage"})
   @Register.factory(FreeTicketUseBloc,resolvers:{RewardRepository:"reward_repository"})
-  @Register.factory(InitialLoadingBloc,resolvers:{LocalStorageRepository:"secure_storage"})
+  @Register.factory(InitialLoadingBloc,resolvers:{LocalStorageRepository:"secure_storage",AuthRepository:"auth_repository"})
   @Register.factory(NotificationBloc,resolvers:{NotificationRepository:"notification_repository"})
   @Register.factory(InformationDetailBloc,resolvers:{InformationRepository:"information_repository"})
   @Register.factory(SkemaSusukBloc,resolvers:{InformationRepository:"information_repository"})
