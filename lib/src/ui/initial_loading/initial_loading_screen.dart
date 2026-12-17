@@ -1,4 +1,6 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:srigunting_app/src/infrastructure/components/molecules/dialog/force_update_dialog.dart';
 import 'package:srigunting_app/src/infrastructure/state_management/ui.dart';
 import 'package:srigunting_app/src/infrastructure/theme/colors.dart';
 import 'package:srigunting_app/src/routing/routing_constant.dart';
@@ -21,6 +23,17 @@ class _InitialLoadingScreenState extends AUIManagement<InitialLoadingBloc,Initia
         pushNamedAndRemoveUntil(Routing.APP,(route)=>false);
       case InitialLogin():
         pushNamedAndRemoveUntil(Routing.INITIAL_PAGE,(route)=>false);
+        break;
+      case InitialForceUpdateRequired():
+        WidgetsBinding.instance.addPostFrameCallback((_){
+          if(mounted){
+            showDialog(
+              context:context,
+              barrierDismissible:false,
+              builder:(context)=>ForceUpdateDialog(updateUrl:state.updateUrl)
+            );
+          }
+        });
         break;
       default:
     }
