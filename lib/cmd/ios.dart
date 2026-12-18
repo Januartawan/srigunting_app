@@ -4,52 +4,54 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:srigunting_app/cmd/app.dart';
 import 'package:srigunting_app/firebase_options.dart';
-import 'package:srigunting_app/src/infrastructure/components/atoms/frame/frame.dart';
 import 'package:srigunting_app/src/infrastructure/navigation/nav_key.dart';
 import 'package:srigunting_app/src/infrastructure/services/firebase_messaging_service.dart';
 import 'package:srigunting_app/src/infrastructure/theme/srigunting_theme.dart';
-import 'package:srigunting_app/env.dart' as env;
 import 'package:srigunting_app/src/ios.dart';
 import 'package:srigunting_app/src/infrastructure/services/local_storage/storage_migration.dart';
+import 'package:srigunting_app/src/routing/router.dart';
+import 'package:srigunting_app/src/routing/routing_constant.dart';
 void main() async{
-  if(env.appFlavor=="dev"){
-    if(kDebugMode){print('Starting iOS app initialization...');}
-    IosModule.setup();
-    WidgetsFlutterBinding.ensureInitialized();
-    await migrateLocalStorageIfNeeded();
-    if(kDebugMode){
-      print('WidgetsFlutterBinding initialized & local storage migrated');
-      print('Initializing Firebase...');
-    }
-    await Firebase.initializeApp(options:DefaultFirebaseOptions.currentPlatform);
-    if(kDebugMode){
-      print('Firebase initialized successfully');
-      print('Setting background message handler...');
-    }
-    FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
-    if(kDebugMode){
-      print('Background message handler set');
-      print('Initializing Firebase Messaging Service...');
-    }
-    await FirebaseMessagingService().initialize();
-    if(kDebugMode) {
-      print('Firebase Messaging Service initialized');
-      print('iOS app initialization complete');
-    }
-    runApp(IOS(isLoggedIn:false));
+  if(kDebugMode){print('Starting iOS app initialization...');}
+  WidgetsFlutterBinding.ensureInitialized();
+  await migrateLocalStorageIfNeeded();
+  if(kDebugMode){
+    print('WidgetsFlutterBinding initialized & local storage migrated');
+    print('Initializing Firebase...');
   }
+  await Firebase.initializeApp(options:DefaultFirebaseOptions.currentPlatform);
+  if(kDebugMode){
+    print('Firebase initialized successfully');
+    print('Setting background message handler...');
+  }
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+  if(kDebugMode){
+    print('Background message handler set');
+    print('Initializing Firebase Messaging Service...');
+  }
+  await FirebaseMessagingService().initialize();
+  if(kDebugMode){
+    print('Firebase Messaging Service initialized');
+    print('Setting up iOS module...');
+  }
+  IosModule.setup();
+  if(kDebugMode){
+    print('iOS module setup complete');
+    print('Starting app...');
+  }
+  runApp(IOS());
 }
 class IOS extends App{
-  final bool isLoggedIn;
-  IOS({super.key,required this.isLoggedIn});
+  IOS({super.key});
   @override
   Widget build(BuildContext context){
     return MaterialApp(
+      onGenerateRoute:RoutingApp.generateRoute,
       navigatorKey:NavigationService.instance.navigatorKey,
       debugShowCheckedModeBanner:false,
       title:'Srigunting',
       theme:SriguntingTheme(context).sriguntingThemeDefault,
-      home:const Frame()
+      initialRoute:Routing.INITIAL_LOADING,
     );
   }
 }
