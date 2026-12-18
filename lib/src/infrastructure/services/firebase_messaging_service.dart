@@ -224,13 +224,49 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async{
     print('Body: ${message.notification?.body}');
     print('Data: ${message.data}');
   }
-  final data=message.data;
-  if(data.containsKey('route')){
-    final route=data['route'];
-    final slug=data['slug'];
-    if(kDebugMode){
-      print('Background message route: $route');
-      if(slug!=null){print('Background message slug: $slug');}
+  try{
+    WidgetsFlutterBinding.ensureInitialized();
+    final FlutterLocalNotificationsPlugin localNotifications=FlutterLocalNotificationsPlugin();
+    const androidSettings=AndroidInitializationSettings('@mipmap/ic_launcher');
+    const iosSettings=DarwinInitializationSettings();
+    const initializationSettings=InitializationSettings(android:androidSettings,iOS:iosSettings);
+    await localNotifications.initialize(settings:initializationSettings);
+
+    if(Platform.isAndroid){
+      await localNotifications.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.createNotificationChannel(
+        const AndroidNotificationChannel(
+          'srigunting_notifications',
+          'Srigunting Notifications',
+          description:'Main notification channel for Srigunting app',
+          importance:Importance.max,
+          playSound:true,
+          enableVibration:true,
+        ),
+      );
     }
-  }
+    final title=localizeNotificationText(message.notification?.title??message.data['title']??'Notifikasi');
+    final body=localizeNotificationText(message.notification?.body??message.data['body']??'');
+    final payloadJson=jsonEncode(message.data);
+    const androidDetails=AndroidNotificationDetails(
+      'srigunting_notifications',
+      'Srigunting Notifications',
+      channelDescription:'Main notification channel for Srigunting app',
+      importance:Importance.max,
+      priority:Priority.max,
+      playSound:true,
+      enableVibration:true,
+      icon:'@mipmap/ic_launcher',
+      visibility:NotificationVisibility.public,
+      audioAttributesUsage:AudioAttributesUsage.notification,
+    );
+    const iosDetails=DarwinNotificationDetails(presentAlert:true,presentBadge:true,presentSound:true);
+    const notificationDetails=NotificationDetails(android:androidDetails,iOS:iosDetails);
+    await localNotifications.show(
+      id:DateTime.now().millisecondsSinceEpoch ~/ 1000,
+      title:title,
+      body:body,
+      notificationDetails:notificationDetails,
+      payload:payloadJson,
+    );
+  }catch(e){if(kDebugMode){print('Error showing background notification: $e');}}
 }
